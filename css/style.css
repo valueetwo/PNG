@@ -20,7 +20,7 @@ body {
   font-family: Inter, Arial, sans-serif;
 }
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 button,
 input {
