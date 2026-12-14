@@ -168,3 +168,44 @@
 .ais-confirm-dialog.ais-bot .ais-primary{background:#11604e;border-color:#49c8aa}
 .ais-stat-icon{filter:none!important}.ais-stat-icon .ais-icon{color:#fff1f2;stroke:#ffb4bf;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #ff324d) drop-shadow(0 0 7px #ff1839) drop-shadow(0 0 12px #ff1839cc)}
 @media(max-width:760px){.ais-confirm-content{padding:14px}.ais-confirm-dialog .ais-status-footer button{flex:1}}
+
+/* Mobile sidebar — larger mascot, no empty spacer; desktop unchanged. */
+@media (max-width: 760px) {
+  .layout .sidebar {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto !important;
+    max-height: calc(100vh - var(--png-mobile-header, 106px) - 14px) !important;
+    max-height: calc(100dvh - var(--png-mobile-header, 106px) - 14px - env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
+    bottom: auto !important;
+    padding-bottom: 12px;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+  }
+  .layout .sidebar .nav { flex: 0 0 auto; }
+  .layout .sidebar .sidebar-bottom {
+    flex: 0 0 auto;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+  }
+  .layout .sidebar .mascot-wrap {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .layout .sidebar .mascot {
+    display: block;
+    width: clamp(116px, 36vw, 146px) !important;
+    height: auto !important;
+    max-width: 90% !important;
+    max-height: 170px !important;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .layout .sidebar .help { display: none !important; }
+}
