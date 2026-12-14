@@ -211,7 +211,31 @@
     <div id="authStatus" class="auth-status" role="status" aria-live="polite"></div>
     <div id="authForm">
       <input id="adminEmail" type="email" autocomplete="username" placeholder="Email">
-      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+     <div style="position:relative; width:100%;">
+  <input id="adminPassword"
+         type="password"
+         autocomplete="current-password"
+         placeholder="Password"
+         style="width:100%; padding-right:48px; box-sizing:border-box;">
+
+  <button type="button"
+          aria-label="Tampilkan password"
+          aria-pressed="false"
+          onclick="
+            const p = document.getElementById('adminPassword');
+            const show = p.type === 'password';
+            p.type = show ? 'text' : 'password';
+            this.textContent = show ? '🙈' : '👁';
+            this.setAttribute('aria-pressed', String(show));
+            this.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+          "
+          style="position:absolute; right:12px; top:50%;
+                 transform:translateY(-50%); background:transparent;
+                 border:none; cursor:pointer; color:#999;
+                 font-size:18px;">
+    👁
+  </button>
+</div>
       <div class="auth-actions"><button class="ghost-btn" id="closeAuth" type="button">Batal</button><button class="red-btn" id="doLogin" type="button">Login</button></div>
     </div>
     <div class="sync-badge local" id="syncBadge">Mode lokal / Supabase belum dihubungkan</div>
