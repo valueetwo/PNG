@@ -209,3 +209,31 @@
   }
   .layout .sidebar .help { display: none !important; }
 }
+
+/* Mobile drawer refinement — applies to all themes, never desktop. */
+@media (max-width:760px){
+  body .layout .sidebar {
+    position:fixed!important; top:calc(var(--png-mobile-header,106px) + 6px)!important;
+    left:8px!important; bottom:auto!important; width:min(82vw,320px)!important;
+    height:auto!important; min-height:0!important;
+    max-height:calc(100vh - var(--png-mobile-header,106px) - 16px)!important;
+    max-height:calc(100dvh - var(--png-mobile-header,106px) - 16px - env(safe-area-inset-bottom,0px))!important;
+    display:flex!important; flex-direction:column!important; justify-content:flex-start!important;
+    align-items:stretch!important; padding:10px 10px 12px!important;
+    overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch; z-index:90!important; box-sizing:border-box;
+    scrollbar-width:thin; transform:translateX(calc(-100% - 24px)); visibility:hidden;
+  }
+  body.mobile-menu-open .layout .sidebar {transform:translateX(0);visibility:visible;}
+  body .layout .sidebar .nav { flex:0 0 auto!important; gap:3px; margin:0!important; }
+  body .layout .sidebar .nav button { min-height:44px; font-size:14px; padding:10px 12px; }
+  body .layout .sidebar .sidebar-bottom { flex:0 0 auto!important; min-height:0!important; height:auto!important; margin:10px 0 0!important; padding:0!important; }
+  body .layout .sidebar .mascot-wrap { display:flex!important; height:auto!important; min-height:0!important; max-height:none!important; justify-content:center!important; align-items:center!important; margin:0!important; padding:0!important; }
+  body .layout .sidebar img.mascot { display:block!important; width:clamp(144px,46vw,184px)!important; max-width:100%!important; height:auto!important; max-height:220px!important; object-fit:contain!important; margin:0 auto!important; }
+  body .layout .sidebar .help {display:none!important;}
+  body .layout .sidebar .demo-mascot { width:100%;max-width:184px!important;margin:0 auto!important; }
+  body .layout .main,body .layout .info {min-width:0;max-width:100%;box-sizing:border-box;}
+  body .png-settings-card {min-width:0;max-width:100%;box-sizing:border-box;}
+  body .png-studio-grid {grid-template-columns:minmax(0,1fr)!important;}
+  body .png-studio-grid input,body .png-studio-grid select {max-width:100%;min-width:0;box-sizing:border-box;}
+}
