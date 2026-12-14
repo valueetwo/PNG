@@ -1,4 +1,11 @@
-:root {
+/* Sembunyikan scrollbar sidebar */
+.sidebar {
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}:root {
   --bg: #030406;
   --panel: #07090d;
   --panel2: #0a0d12;
