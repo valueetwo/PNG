@@ -26,6 +26,9 @@
       <button data-page="favorit">☆  &nbsp; Favorit</button>
       <button data-page="riwayat">◷ &nbsp; Riwayat</button>
       <button data-page="playlist">☷ &nbsp; Playlist Saya</button>
+      <button class="admin-only" data-page="ai-support">
+  💬 &nbsp; AI Support
+      </button>
       <button class="owner-only" data-page="pengguna">⚙ &nbsp; Account</button>
       <button class="owner-only" data-page="activity-log">◷ &nbsp; Log Aktivitas</button>
     </div>
@@ -174,6 +177,16 @@
       </div>
       <div id="activityLogList" class="doc-list"><div class="page-empty">Memuat log...</div></div>
     </div>
+
+<div id="ai-support" class="page-view simple-page admin-only">
+  <h2>AI Support Monitoring</h2>
+  <p class="lead">Pusat pemantauan LINE dan Telegram.</p>
+
+  <div class="content-box">
+    <h3>Live Monitoring</h3>
+    <p>Belum ada koneksi pesan aktif pada dashboard.</p>
+  </div>
+</div>
 
   </main>
 
