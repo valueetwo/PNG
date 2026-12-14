@@ -112,3 +112,59 @@
 .ais-status-head{padding:15px 18px;border-bottom:1px solid #50313a;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:#21141b;position:sticky;top:0;z-index:1}
 .ais-status-head h3{margin:0 0 6px;color:#f36b76;font-size:16px}.ais-status-head button{flex-shrink:0}.ais-status-dialog .ais-update{margin:0;padding:18px;border:0;background:transparent}.ais-status-dialog label{font-size:13px}.ais-status-dialog textarea{box-sizing:border-box;min-height:92px}.ais-status-dialog [hidden]{display:none!important}.ais-status-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #50313a;background:#10151c;position:sticky;bottom:0;z-index:1}.ais-status-footer button{min-height:42px}
 @media(max-width:760px){.ais dialog.ais-status-dialog{max-height:88dvh;width:calc(100vw - 16px);max-width:calc(100vw - 16px)}.ais-status-head,.ais-status-dialog .ais-update,.ais-status-footer{padding:12px}.ais-status-dialog .ais-choice{grid-template-columns:1fr}.ais-status-footer button{flex:1;min-height:44px}.ais-status-dialog textarea{font-size:16px}}
+
+/* V7.3 — approval preview */
+.ais-approval-body{padding:18px}.ais-approval-body .ais-info-list{margin:0 0 16px}.ais-approval-body h4{font-size:13px;margin:0 0 8px;color:#f0dce0}.ais-approval-body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#161c24;border:1px solid #343943;border-radius:8px;padding:13px;max-height:34dvh;overflow:auto;margin:0 0 14px;font:inherit;color:#f1f3f5}.ais-approval-body small{display:block;line-height:1.6;color:#b4bec9}@media(max-width:760px){.ais-approval-body{padding:12px}}
+
+/* V7.4: dashboard neon icons, matching the approved reference */
+.ais-cards > .ais-stat {display:flex;align-items:center;gap:18px;min-width:0;min-height:96px;padding:16px 20px;}
+.ais-stat-icon {display:grid;place-items:center;flex:0 0 58px;width:58px;height:60px;padding-right:13px;border-right:1px solid #3b414a;color:#ff5465;filter:drop-shadow(0 0 5px #ff253f99);}
+.ais-stat-icon .ais-icon {width:40px;height:40px;color:inherit;stroke-width:1.55;}
+.ais-stat-copy {min-width:0;}
+.ais-stat-copy small {display:block;font-size:14px;color:#d0d6df;line-height:1.4;}
+.ais-stat-copy strong {font-size:28px;line-height:1.1;margin-top:6px;color:#f7f8fa;}
+.ais button:disabled {opacity:.45;cursor:not-allowed;}
+.ais button:disabled:hover {background:#0d1116;border-color:#303640;}
+@media(max-width:760px){.ais-cards > .ais-stat{padding:12px 10px;gap:9px;min-height:82px}.ais-stat-icon{width:34px;height:44px;flex-basis:34px;padding-right:7px}.ais-stat-icon .ais-icon{width:27px;height:27px}.ais-stat-copy small{font-size:12px}.ais-stat-copy strong{font-size:23px}}
+/* Readability: Notes only, loaded after the original style.css. */
+#Notes h2 {font-size:25px;color:#f5f5f5;}
+#Notes .lead {font-size:15px;color:#bec6d0;}
+#Notes .doc-item {padding:18px;}
+#Notes .doc-item h3 {font-size:18px;font-weight:700;line-height:1.45;color:#f5f5f5;overflow-wrap:anywhere;}
+#Notes .notes-content {font-size:16px;color:#d5dbe3;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;}
+#Notes .doc-item .doc-hint {font-size:13px;color:#ff6975;}
+#Notes .doc-edit-btn,#Notes .doc-delete-btn {font-size:13px!important;padding:8px 12px!important;}
+#Notes .admin-card p {font-size:15px;color:#c5cbd4;}
+#Notes .doc-admin-row {flex-wrap:wrap;}
+@media(max-width:760px){#Notes .doc-item{padding:14px}#Notes .doc-item h3{font-size:17px}#Notes input,#Notes textarea{font-size:16px}#Notes .doc-edit-btn,#Notes .doc-delete-btn{min-height:40px}}
+
+/* V7.4.1: bright neon tube core + layered red bloom, statistics only */
+.ais-cards > .ais-stat .ais-stat-icon {
+  color: #fff2f4;
+  filter: none;
+  overflow: visible;
+}
+.ais-cards > .ais-stat .ais-stat-icon .ais-icon {
+  color: #fff2f4;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  overflow: visible;
+  filter: drop-shadow(0 0 1px #fff5f5)
+          drop-shadow(0 0 2px #ff304b)
+          drop-shadow(0 0 4px #ff1639)
+          drop-shadow(0 0 8px rgba(255, 0, 46, .85));
+}
+
+/* V8.1 — confirmation dialogs follow the active ticket's accent */
+.ais dialog.ais-confirm-dialog {width:min(520px,calc(100vw - 24px));max-width:calc(100vw - 24px);border:1px solid var(--ais-line,#7d303c);border-radius:14px;background:#10151c;color:#f2f4f8;padding:0;box-shadow:0 12px 65px #000a;max-height:85dvh;overflow:auto;}
+.ais dialog.ais-confirm-dialog::backdrop{background:#000a}
+.ais-confirm-dialog .ais-status-head{background:#171b23;border-color:var(--ais-line,#50313a)}
+.ais-confirm-dialog .ais-status-head h3{color:var(--ais-accent,#ff6678)}
+.ais-confirm-dialog .ais-status-footer{border-color:var(--ais-line,#50313a)}
+.ais-confirm-content{padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.ais-confirm-content textarea{display:block;width:100%;box-sizing:border-box;min-height:100px;margin-top:12px;font-size:16px;white-space:pre-wrap}
+.ais-confirm-dialog .ais-primary{background:#a91b32;border-color:#f45b70;color:white}
+.ais-confirm-dialog.ais-bot{--ais-accent:#4be3c6;--ais-line:#367b70}
+.ais-confirm-dialog.ais-bot .ais-primary{background:#11604e;border-color:#49c8aa}
+.ais-stat-icon{filter:none!important}.ais-stat-icon .ais-icon{color:#fff1f2;stroke:#ffb4bf;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #ff324d) drop-shadow(0 0 7px #ff1839) drop-shadow(0 0 12px #ff1839cc)}
+@media(max-width:760px){.ais-confirm-content{padding:14px}.ais-confirm-dialog .ais-status-footer button{flex:1}}
