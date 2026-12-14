@@ -166,7 +166,7 @@
 
     <div id="pengguna" class="page-view simple-page">
       <div class="page-toolbar"><div><h2>Account</h2><p class="lead" style="margin:4px 0 0">Hanya pemilik dashboard yang dapat memberi atau mencabut izin admin.</p></div></div>
-      <div class="content-box"><h3>Akun terdaftar</h3><p>Semua akun baru masuk sebagai permintaan Viewer dan harus disetujui Owner. Owner juga dapat memberikan izin Admin dari halaman ini.</p><div id="userAdminList" class="user-admin-list"></div></div>
+      <div class="content-box"><h3>Akun terdaftar</h3><p>Akun baru otomatis terdaftar sebagai Viewer. Owner dapat mengatur akses Admin dari halaman ini.</p><div id="userAdminList" class="user-admin-list"></div></div>
     </div>
 
     <div id="activity-log" class="page-view simple-page">
@@ -211,31 +211,7 @@
     <div id="authStatus" class="auth-status" role="status" aria-live="polite"></div>
     <div id="authForm">
       <input id="adminEmail" type="email" autocomplete="username" placeholder="Email">
-     <div style="position:relative; width:100%;">
-  <input id="adminPassword"
-         type="password"
-         autocomplete="current-password"
-         placeholder="Password"
-         style="width:100%; padding-right:48px; box-sizing:border-box;">
-
-  <button type="button"
-          aria-label="Tampilkan password"
-          aria-pressed="false"
-          onclick="
-            const p = document.getElementById('adminPassword');
-            const show = p.type === 'password';
-            p.type = show ? 'text' : 'password';
-            this.textContent = show ? '🙈' : '👁';
-            this.setAttribute('aria-pressed', String(show));
-            this.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
-          "
-          style="position:absolute; right:12px; top:50%;
-                 transform:translateY(-50%); background:transparent;
-                 border:none; cursor:pointer; color:#999;
-                 font-size:18px;">
-    👁
-  </button>
-</div>
+      <div style="position:relative;width:100%"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding-right:48px;box-sizing:border-box"><button type="button" aria-label="Tampilkan password" aria-pressed="false" onclick="const p=document.getElementById('adminPassword');const show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'🙈':'👁';this.setAttribute('aria-pressed',String(show));this.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#aaa;cursor:pointer">👁</button></div>
       <div class="auth-actions"><button class="ghost-btn" id="closeAuth" type="button">Batal</button><button class="red-btn" id="doLogin" type="button">Login</button></div>
     </div>
     <div class="sync-badge local" id="syncBadge">Mode lokal / Supabase belum dihubungkan</div>
