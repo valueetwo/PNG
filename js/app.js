@@ -47,6 +47,7 @@ function say(msg){const t=$("toast"); if(!t)return; t.textContent=msg;t.classLis
 function secs(t){const a=String(t||"0:00").split(":").map(Number);return (a[0]||0)*60+(a[1]||0)}
 function clock(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function showPage(id){
+  if(id==="ai-support"&&!isAdmin){say("AI Support hanya dapat dilihat Admin dan Owner");id="dashboard";}
   if(id==="Notes"&&!isAdmin){say("Notes hanya dapat dilihat Admin dan Owner");id="dashboard";}
   $$(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
   $$(".page-view").forEach(p=>p.classList.toggle("active",p.id===id));
@@ -881,7 +882,7 @@ async function applySession(session){
   if($("adminAuthBtn"))$("adminAuthBtn").textContent=session?"🔓 Logout":"🔒 Login / Daftar";
   if($("adminUserLabel"))$("adminUserLabel").innerHTML=session?`${esc(session.user?.email||"User")} <span class="role-badge ${isOwner?"owner":isAdmin?"admin":""}">${isOwner?"OWNER":isAdmin?"ADMIN":"VIEWER"}</span>`:"";
   const activePage=document.querySelector(".page-view.active");
-  if(activePage?.id==="Notes"&&!isAdmin)showPage("dashboard");
+  if(["Notes","ai-support"].includes(activePage?.id)&&!isAdmin)showPage("dashboard");
   else if(["pengguna","activity-log"].includes(activePage?.id)&&!isOwner)showPage("dashboard");
 }
 function setAuthStatus(message,type="pending"){const el=$("authStatus");if(!el)return;el.textContent=message||"";el.className="auth-status"+(message?` show ${type}`:"")}
@@ -1049,4 +1050,3 @@ window.addEventListener("png-supabase-ready",initSupabase);
 renderCarousel();setupDrag();renderFAQ();renderNotes();renderCategories();setActive(active,false);syncMaterialPreview();syncVideoPreview();initSupabase();
 populateCategorySelects();
 })();
-
