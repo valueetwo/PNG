@@ -888,15 +888,15 @@ async function applySession(session){
 function setAuthStatus(message,type="pending"){const el=$("authStatus");if(!el)return;el.textContent=message||"";el.className="auth-status"+(message?` show ${type}`:"")}
 function friendlyAuthError(error,mode="login"){
   const raw=String(error?.message||error||"").toLowerCase();
-  if(raw.includes("email not confirmed"))return "Akun sudah terdaftar, tetapi belum disetujui/diaktifkan. Minta Owner menyetujui akun dari Kelola Pengguna.";
+  if(raw.includes("email not confirmed"))return "Silakan verifikasi email terlebih dahulu.";
   if(raw.includes("invalid login credentials"))return "Email atau password salah. Periksa kembali data login, atau pastikan akun sudah terdaftar.";
-  if(raw.includes("user already registered")||raw.includes("already registered"))return "Email ini sudah pernah didaftarkan. Silakan tunggu peninjauan Owner atau gunakan tab Login jika akun sudah disetujui.";
+  if(raw.includes("user already registered")||raw.includes("already registered"))return "Email ini sudah pernah didaftarkan. Silakan gunakan tab Login.";
   if(raw.includes("password")&&raw.includes("6"))return "Password terlalu pendek. Gunakan minimal 6 karakter.";
   if(raw.includes("invalid email"))return "Format email tidak valid. Periksa kembali alamat email.";
   if(raw.includes("rate limit")||raw.includes("too many"))return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
   return (mode==="register"?"Pendaftaran gagal: ":"Login gagal: ")+(error?.message||"Terjadi kesalahan. Silakan coba lagi.");
 }
-function setAuthMode(mode){authMode=mode==="register"?"register":"login";setAuthStatus("");$("authLoginTab")?.classList.toggle("active",authMode==="login");$("authRegisterTab")?.classList.toggle("active",authMode==="register");if($("doLogin"))$("doLogin").textContent=authMode==="login"?"Login":"Kirim Permintaan";if($("authTitle"))$("authTitle").textContent=authMode==="login"?"Masuk ke PNG":"Daftar Akun Viewer";if($("authHelp"))$("authHelp").textContent=authMode==="login"?"Masuk dengan akun yang sudah disetujui Owner.":"Daftar sebagai Viewer. Setelah dikirim, permintaan akan ditinjau oleh Owner."}
+function setAuthMode(mode){authMode=mode==="register"?"register":"login";setAuthStatus("");$("authLoginTab")?.classList.toggle("active",authMode==="login");$("authRegisterTab")?.classList.toggle("active",authMode==="register");if($("doLogin"))$("doLogin").textContent=authMode==="login"?"Login":"Daftar";if($("authTitle"))$("authTitle").textContent=authMode==="login"?"Masuk ke PNG":"Daftar Akun Viewer";if($("authHelp"))$("authHelp").textContent=authMode==="login"?"Masuk dengan akun PNG.":"Daftar sebagai Viewer tanpa persetujuan Owner. Verifikasi email jika diminta."}
 function openAuth(help){setAuthStatus("");if(help&&$("authHelp"))$("authHelp").textContent=help;$("authModal")?.classList.add("show");$("authModal")?.setAttribute("aria-hidden","false")}
 function closeAuth(){setAuthStatus("");$("authModal")?.classList.remove("show");$("authModal")?.setAttribute("aria-hidden","true")}
 $("authLoginTab")?.addEventListener("click",()=>setAuthMode("login"));$("authRegisterTab")?.addEventListener("click",()=>setAuthMode("register"));
@@ -907,11 +907,11 @@ $("doLogin")?.addEventListener("click",async()=>{
   const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
   if(!email||!password){setAuthStatus("Email dan password wajib diisi.","error");return}
   if(authMode==="register"){
-    setAuthStatus("Mengirim permintaan pendaftaran...","pending");
+    setAuthStatus("Mendaftarkan akun...","pending");
     const {data,error}=await sb.auth.signUp({email,password});
     if(error){setAuthStatus(friendlyAuthError(error,"register"),error.message?.toLowerCase().includes("already")?"pending":"error");return}
     if(data?.session)await sb.auth.signOut();
-    setAuthStatus("✓ Permintaan pendaftaran berhasil dikirim. Status: masih dalam peninjauan Owner. Setelah disetujui, silakan Login dengan email dan password ini.","success");
+    setAuthStatus("Pendaftaran berhasil. Verifikasi email jika diminta, lalu Login sebagai Viewer.","success");
     if($("adminPassword"))$("adminPassword").value="";
     return;
   }
@@ -921,7 +921,7 @@ $("doLogin")?.addEventListener("click",async()=>{
   let access=null;
   try{const res=await sb.from("user_roles").select("role,is_owner,approved").eq("user_id",data.user.id).maybeSingle();if(res.error)throw res.error;access=res.data}catch(e){console.warn(e)}
   const approved=!!(access?.is_owner||access?.approved);
-  if(!approved){await sb.auth.signOut();setAuthStatus("Permintaan akun masih dalam peninjauan Owner. Silakan coba Login lagi setelah akun disetujui.","pending");return}
+  if(!approved){await sb.auth.signOut();setAuthStatus("Akses akun belum aktif. Hubungi pengelola jika kendala berlanjut.","pending");return}
   closeAuth();say(access?.is_owner?"Login berhasil sebagai Owner":access?.role==="admin"?"Login berhasil sebagai Admin":"Login berhasil sebagai Viewer");
 });
 
@@ -958,7 +958,7 @@ $("refreshActivityLog")?.addEventListener("click",renderActivityLogs);
 async function renderUserManagement(){
   const root=$("userAdminList");if(!root)return;if(!isOwner){root.innerHTML='<div class="page-empty">Hanya pemilik dashboard yang dapat mengelola pengguna.</div>';return}
   root.innerHTML='<div class="page-empty">Memuat pengguna...</div>';
-  const {data,error}=await sb.from("user_roles").select("user_id,email,role,is_owner,approved,created_at").order("created_at",{ascending:true});if(error){console.error(error);root.innerHTML='<div class="page-empty">Gagal memuat pengguna. Jalankan UPGRADE-PERSETUJUAN-AKUN.sql.</div>';return}
+  const {data,error}=await sb.from("user_roles").select("user_id,email,role,is_owner,approved,created_at").order("created_at",{ascending:true});if(error){console.error(error);root.innerHTML='<div class="page-empty">Gagal memuat pengguna. Periksa koneksi dan izin akses.</div>';return}
   root.innerHTML=(data||[]).map(u=>{const pending=!u.is_owner&&!u.approved;const badge=u.is_owner?'<span class="role-badge owner">OWNER</span>':pending?'<span class="role-badge pending">MENUNGGU TINJAUAN</span>':u.role==="admin"?'<span class="role-badge admin">ADMIN</span>':'<span class="role-badge viewer">VIEWER</span>';const controls=u.is_owner?'':`${pending?`<button class="promote" data-user="${u.user_id}" data-role="viewer">✓ Setujui Viewer</button>`:''}<button class="promote" data-user="${u.user_id}" data-role="admin">${u.role==="admin"&&u.approved?'Admin Aktif':'Jadikan Admin'}</button>${u.approved&&u.role==="admin"?`<button class="demote" data-user="${u.user_id}" data-role="viewer">Jadikan Viewer</button>`:''}<button class="delete-user" data-delete-user="${u.user_id}" data-email="${esc(u.email||"")}">🗑 Hapus Akun</button>`;return `<div class="user-admin-row"><div><strong>${esc(u.email||u.user_id)}</strong><br><small>${pending?'Permintaan masih dalam tinjauan':u.is_owner?'Pemilik dashboard':u.role==="admin"?'Akses admin aktif':'Akses viewer aktif'}</small></div><div class="user-admin-actions">${badge}${controls}</div></div>`}).join("")||'<div class="page-empty">Belum ada pengguna.</div>';
   root.querySelectorAll("button[data-role][data-user]").forEach(b=>b.onclick=async()=>{const userId=b.dataset.user,role=b.dataset.role;if(b.textContent.trim()==="Admin Aktif")return;const msg=role==="admin"?"Setujui akun ini dan berikan izin Admin?":"Setujui akun ini sebagai Viewer?";if(!confirm(msg))return;const {error}=await sb.rpc("owner_set_user_access",{target_user_id:userId,target_role:role});if(error){console.error(error);say("Gagal mengubah izin: "+(error.message||"izin ditolak"));return}say(role==="admin"?"Akun disetujui sebagai Admin":"Akun disetujui sebagai Viewer");await renderUserManagement()});
   root.querySelectorAll("button[data-delete-user]").forEach(b=>b.onclick=async()=>{const userId=b.dataset.deleteUser,email=b.dataset.email||"akun ini";if(!confirm(`Hapus ${email} secara permanen? Akun ini tidak akan bisa login lagi.`))return;const {data,error}=await sb.rpc("owner_delete_user",{target_user_id:userId});if(error){console.error(error);say("Gagal hapus akun: "+(error.message||"izin ditolak"));return}say("Akun berhasil dihapus");await renderUserManagement()})
