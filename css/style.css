@@ -86,7 +86,12 @@ button {
   padding: 12px;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 90px);
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 90px);
+  min-height: 0;
+  align-self: start;
+  overflow-y: auto;
 }
 .nav {
   display: grid;
