@@ -4,3 +4,18 @@
 .ais dialog{max-height:88vh;overflow:auto;width:min(680px,94vw)}.ais-message{padding:12px;border:1px solid #303640;border-radius:9px;margin:12px 0 18px;background:#090d12}.ais-message h4{margin:0 0 5px}.ais-message pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;background:#151a20;padding:12px;border-radius:8px;color:#e8ebef;margin:9px 0}.ais-message summary{cursor:pointer;color:#ff6671;padding:8px 0}.ais-message-item{border-top:1px solid #252a31;padding-top:10px;margin-top:8px}.ais-message-item b{font-size:12px;color:#b8c0c9}.ais-languages{margin:8px 0}
 
 .ais-message details{margin-top:14px}.ais-languages{margin-top:10px}.ais-message textarea{min-height:115px;line-height:1.6;resize:vertical}
+
+/* Popup bantuan CS: lebar horizontal, dua kolom */
+.ais dialog.ais-wide{box-sizing:border-box;width:min(85vw,1400px);max-width:calc(100vw - 32px);max-height:88vh;padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#454b55 #0c1015}
+.ais-wide-heading{padding:18px 24px 12px;border-bottom:1px solid #303640;background:#0c1015;position:sticky;top:0;z-index:1}
+.ais-wide-heading h3{margin:0 0 6px}.ais-wide-heading p{margin:3px 0}
+.ais-wide-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:20px 24px;align-items:start}
+.ais-wide-column{min-width:0;padding:16px;border:1px solid #303640;border-radius:10px;background:#090d12;overflow-wrap:anywhere}
+.ais-wide-column h4{margin:0 0 6px}.ais-wide-column pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;background:#151a20;padding:12px;border-radius:8px;margin:10px 0;color:#e8ebef}
+.ais-wide-column summary{cursor:pointer;color:#ff6671;padding:10px 0}.ais-wide-column textarea{box-sizing:border-box;min-height:120px;resize:vertical;line-height:1.6}.ais-wide-column label{display:block;margin-top:20px}.ais-wide-column .ais-warning{color:#ff737c}
+.ais-wide-footer{position:sticky;bottom:0;z-index:1;background:#0c1015;padding:14px 24px;border-top:1px solid #303640;margin:0;justify-content:flex-end}
+@media(max-width:760px){.ais dialog.ais-wide{width:94vw;max-width:94vw}.ais-wide-grid{grid-template-columns:1fr;padding:12px;gap:12px}.ais-wide-heading,.ais-wide-footer{padding:12px}.ais-wide-footer button{flex:1 1 auto}}
+
+/* V4 mobile */
+.ais,.ais *{box-sizing:border-box}.ais dialog{margin:auto;max-width:calc(100vw - 24px)}.ais pre,.ais td{overflow-wrap:anywhere}.ais textarea{max-width:100%}
+@media(max-width:760px){.ais header{align-items:flex-start}.ais nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ais nav button{min-width:0}.ais-cards>div{padding:12px}.ais-scroll{overflow:visible;border:0}.ais table,.ais tbody{display:block;min-width:0;width:100%}.ais thead{display:none}.ais tr{display:block;border:1px solid #303640;border-radius:10px;margin:0 0 10px;padding:10px;background:#0d1116}.ais td{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;border:0;padding:6px 0}.ais td:before{color:#9ba3ad;font-size:12px}.ais td:nth-child(1):before{content:"Laporan"}.ais td:nth-child(2):before{content:"Situs"}.ais td:nth-child(3):before{content:"Kendala"}.ais td:nth-child(4):before{content:"Provider"}.ais td:nth-child(5):before{content:"Status"}.ais td:nth-child(6):before{content:"Progress"}.ais td:nth-child(7):before{content:"Aksi"}.ais td[colspan]{display:block}.ais td[colspan]:before{content:none}.ais dialog{width:calc(100vw - 24px);padding:14px;max-height:85dvh}.ais dialog.ais-wide{padding:0}.ais input{min-width:0;width:100%}.ais-tools button{min-height:40px}.ais-wide-footer{position:sticky;bottom:0}.ais-wide-grid{grid-template-columns:minmax(0,1fr)}}
